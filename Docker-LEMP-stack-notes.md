@@ -103,3 +103,27 @@ fastcgi_pass php:9000
 ```
 
 This tells Nginx to proxy all requests to port 9000 of the php container: that's what the `links` key from the config for the nginx container in the `docker-compose.yml` file was for.
+
+Verify that `.php` files are being properly interpreted. Add the following `index.php` file to the root directory.
+```php
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Hello World!</title>
+    </head>
+    <body>
+        <img src="http://blog.osteel.me/images/2015/12/18/docker-tutorial2.gif" alt="Hello World!" />
+    </body>
+</html>
+```
+
+At this point your project structure should look like this:
+```
+root-directory
+  |- nginx
+  |    |- default.conf
+  |    `- Dockerfile
+  |- docker-compose.yml
+  `- index.php
+```
