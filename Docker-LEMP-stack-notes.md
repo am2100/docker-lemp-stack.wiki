@@ -23,18 +23,14 @@ docker inspect \
 Look up the IP Address in your browser and you should see a working Nginx service.
 
 ## The PHP container
-Create a new directory to hold the `Dockerfile` we will use to build a more sophisticated `nginx` container
+
+Instead of simply using a base image for our nginx service, we'd like to control how it's built, and provide some default server configuration information into the mix. We can store the `Dockerfile` and `default.conf` file we'll need in an `nginx/` directory.
+
 ```bash
 mkdir nginx
-touch nginx/Dockerfile
 ```
-Add build instructions to the Dockerfile
-```docker
-FROM nginx:latest
 
-COPY ./default.conf /etc/nginx/conf.d/default.conf
-```
-Update the docker-compose.yml file
+First, update the docker-compose.yml file
 ```yaml
 nginx:                     # Specify the location of the Dockerfile from
     build: ./nginx/        # which the nginx container will be built.
@@ -53,3 +49,51 @@ php:
         - .:/var/www/html  # in the /var/www/html directory.
 ```
 Specifying a `volume` means that the content of the current directory on the host machine will be in sync with the container's. This content will be persistent even if we destroy the container.
+
+Create `nginx/Dockerfile`, and add the following content:
+```docker
+FROM nginx:latest                                   # Start with the default
+                                                    # Nginx image we used earlier.
+COPY ./default.conf /etc/nginx/conf.d/default.conf  # Replace the default configuration
+                                                    # with our own.
+```
+
+Add our custom `default.conf` file to the `nginx/` directory:
+```bash
+server {
+    listen 80 default_server;
+    root /var/www/html;
+    index index.html index.php;
+
+    charset utf-8;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+
+    access_log off;
+    error_log  /var/log/nginx/error.log error;
+
+    sendfile off;
+
+    client_max_body_size 100m;
+
+    location ~ \.php$ {
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass php:9000;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_intercept_errors off;
+        fastcgi_buffer_size 16k;
+        fastcgi_buffers 4 16k;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+}
+```
