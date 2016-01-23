@@ -4,8 +4,8 @@ Create a super basic configuration file and save it in the project root director
 ```yaml
 nginx:
     image: nginx:latest
-    ports:
-        - 80:80
+    ports:       # Connect port 80 on the container
+        - 80:80  # to port 80 on the host.
 ```
 
 Spin up the container
@@ -21,3 +21,6 @@ docker inspect \
 ```
 
 Look up the IP Address in your browser and with luck you will see a working Nginx container.
+
+## The PHP container
+
