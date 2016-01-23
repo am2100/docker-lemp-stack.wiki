@@ -50,15 +50,15 @@ php:
 ```
 Specifying a `volume` means that the content of the current directory on the host machine will be in sync with the container's. This content will be persistent even if we destroy the container.
 
-Create `nginx/Dockerfile`, and add the following content:
-```docker
+Create the following `Dockerfile` and put it in the `nginx` directory.
+```
 FROM nginx:latest                                   # Start with the default
                                                     # Nginx image we used earlier.
 COPY ./default.conf /etc/nginx/conf.d/default.conf  # Replace the default configuration
                                                     # with our own.
 ```
 
-Create the following `default.conf` file and put it in the `nginx/` directory:
+Create the following `default.conf` file and put it in the `nginx/` directory.
 ```bash
 server {
     listen 80 default_server;
@@ -97,3 +97,9 @@ server {
     }
 }
 ```
+The significant line is:
+```bash
+fastcgi_pass php:9000
+```
+
+This tells Nginx to proxy all requests to port 9000 of the php container: that's what the `links` key from the config for the nginx container in the `docker-compose.yml` file was for.
