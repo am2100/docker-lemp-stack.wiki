@@ -58,7 +58,7 @@ COPY ./default.conf /etc/nginx/conf.d/default.conf  # Replace the default config
                                                     # with our own.
 ```
 
-Add our custom `default.conf` file to the `nginx/` directory:
+Create the following `default.conf` file and put it in the `nginx/` directory:
 ```bash
 server {
     listen 80 default_server;
