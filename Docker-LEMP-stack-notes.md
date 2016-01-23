@@ -9,15 +9,15 @@ nginx:
 ```
 
 Spin up the container
-```
+```bash
 docker-compose up -d
 ```
 
 Discover the IP address of the running container
-```
+```bash
 docker inspect \
   --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' \
   <container-id>
 ```
 
-If you see the Nginx welcome screen in your browser at the returned IP Address, then you have a working Nginx container.
+Look up the IP Address in your browser and with luck you will see a working Nginx container.
