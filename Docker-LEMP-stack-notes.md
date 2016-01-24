@@ -244,6 +244,17 @@ data:
         - /var/lib/mysql
     command: "true"
 ```
+
+### The MySQL container
 Our `mysql` container is built from the [official MySQL image](https://hub.docker.com/_/mysql/).
 
 We can inject custom configuration information into our container using the `environment` key. All the available environment variables that can be supplied to the MySQL container are listed in the [MySQL image docs](https://hub.docker.com/_/mysql/). We are only setting the essential ones in this case.
+
+### The Data container
+The only purpose of the `data` container is to hold the data contained in `/var/lib/mysql` on the container.
+
+To save disk space we re-use the `mysql` image and the `command: "true"` key/value pair will stop the container immediately after it has been created.
+
+In this case however, we are not declaring a specific host directory to mount into the container at `/var/lib/mysql`.  We don't need to know where this directory is on the host machine so we just let Docker Compose take care of the details.
+
+*N.b.* if this volume already contains MySQL data, the `MYSQL_ROOT_PASSWORD` variable will be ignored and if the `MYSQL_DATABASE` already exists, it will remain untouched.
