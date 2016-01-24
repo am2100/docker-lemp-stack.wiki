@@ -200,7 +200,7 @@ RUN docker-php-ext-install pdo_mysql
 ```
 Instructions on how to install php extensions on the image are available from the [php image docs](https://hub.docker.com/_/php/). We are installing the `pdo_mysql` extension so that we can connect to the database.
 
-Update the `docker-compose.yml` so that it will build the `php` image from the newly added `Dockerfile`:
+Update `docker-compose.yml` so that it will build the `php` image from the newly added `Dockerfile`. Additionally add a link from the `php` container to the `mysql` container that will be build next.
 ```yaml
 php:
     build: ./php/
@@ -211,3 +211,27 @@ php:
     volumes_from:
         - app
 ```
+
+## The MySQL and data containers
+
+Update `docker-compose.yml` to include:
+```yaml
+mysql:
+    image: mysql:latest
+    volumes_from:
+        - data
+    environment:
+        MYSQL_ROOT_PASSWORD: secret
+        MYSQL_DATABASE: project
+        MYSQL_USER: project
+        MYSQL_PASSWORD: project
+
+data:
+    image: mysql:latest
+    volumes:
+        - /var/lib/mysql
+    command: "true"
+```
+Our `mysql` container is built from the [official MySQL image](https://hub.docker.com/_/mysql/).
+
+We can inject custom configuration information into our container using the `environment` key. All the available environment variables that can be supplied to the MySQL container are listed in the [MySQL image docs](https://hub.docker.com/_/mysql/). We are only setting the essential ones in this case.
