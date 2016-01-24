@@ -141,7 +141,7 @@ Now we have got two containers for Nginx and PHP, talking to each other and serv
 At this point, both of our containers have the same host directory mounted inside themselves. It is common docker practice however to refactor access to this data using an additional container called a `data container`.
 
 Change the contents of `docker-compose.yml`:
-```
+```yaml
 nginx:
     build: ./nginx/
     ports:
@@ -171,6 +171,43 @@ Because the container doesn't actively do anything, it doesn't need to run, it s
 
 The `app` container is created from the `php` image. Not because any `php` functionality is required by it, but because this image already exists and re-using it doesn't take up any extra drive space. Using a 'data-only' image such as `busybox` is often recommended in docker tutorials, but this approach unnecessarily uses up valuable system resources.
 
+The last change that was made to the `docker-compose.yml` file was to change the `volumes` keys in the `nginx` and `php` containers to the `volumes_from` key. This tells Docker Compose to mount the `volumes` from `app` into each container.
 
+Check everything is still working
+```bash
+docker-compose up -d
+```
 
+Because the `app` container is not running, it will not be listed by the `docker ps` command. Use
+```bash
+docker ps -a
+```
+to see all your containers including those that are in a stopped state.
 
+## Preparing the php container for linking to mysql
+We'll store build instructions for our `php` container in a `php/` directory.
+
+```bash
+mkdir php
+touch Dockerfile 
+```
+
+Add the following content to the `Dockerfile`:
+```bash
+FROM php:7.0-fpm
+
+RUN docker-php-ext-install pdo_mysql
+```
+Instructions on how to install php extensions on the image are available from the [php image docs](https://hub.docker.com/_/php/). We are installing the `pdo_mysql` extension so that we can connect to the database.
+
+Update the `docker-compose.yml` so that it will build the `php` image from the newly added `Dockerfile`:
+```yaml
+php:
+    build: ./php/
+    expose:
+        - 9000
+    links:
+        - mysql
+    volumes_from:
+        - app
+```
