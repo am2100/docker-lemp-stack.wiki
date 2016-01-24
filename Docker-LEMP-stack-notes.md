@@ -127,3 +127,50 @@ root-directory
   |- docker-compose.yml
   `- index.php
 ```
+
+Now when you run `docker-compose up -d`, Docker will detect the configuration changes, pull the php image and start the containers again.
+
+Browsing the nginx container's IP address again will now display the conent of `index.php` in the browser.
+
+Because we are making use of `volumes` in our `docker-compose.yml` configuration, the current directory is in sync with the containers'. Open `index.php` and change the page title to "Hello Universe!". Save and reload the page. The change appears in the browser.
+
+Now we have got two containers for Nginx and PHP, talking to each other and serving files we can update from our host machine and see the result instantly.
+
+## A data container
+
+At this point, both of our containers have the same host directory mounted inside themselves. It is common docker practice however to refactor access to this data using an additional container called a `data container`.
+
+Change the contents of `docker-compose.yml`:
+```
+nginx:
+    build: ./nginx/
+    ports:
+        - 80:80
+    links:
+        - php
+    volumes_from:
+        - app
+
+php:
+    image: php:7.0-fpm
+    expose:
+        - 9000
+    volumes_from:
+        - app
+
+app:
+    image: php:7.0-fpm
+    volumes:
+        - .:/var/www/html
+    command: "true"
+```
+
+The `app` container has only one purpose which is to hold the application code.
+
+Because the container doesn't actively do anything, it doesn't need to run, it simply needs to exist. `docker-compose` will create the container, run the command `true` and then stop the container. The container will still be accessible to other containers, but no extra system resources will be required to make it available to them.
+
+The `app` container is created from the `php` image. Not because any `php` functionality is required by it, but because this image already exists and re-using it doesn't take up any extra drive space. Using a 'data-only' image such as `busybox` is often recommended in docker tutorials, but this approach unnecessarily uses up valuable system resources.
+
+
+
+
