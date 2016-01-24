@@ -212,6 +212,18 @@ php:
         - app
 ```
 
+At this point your project structure should look like this:
+```
+root-directory
+  |- nginx
+  |    |- default.conf
+  |    `- Dockerfile
+  |- php
+  |    `- Dockerfile
+  |- docker-compose.yml
+  `- index.php
+```
+
 ## The MySQL and data containers
 
 Update `docker-compose.yml` to include:
