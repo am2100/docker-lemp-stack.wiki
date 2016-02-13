@@ -1,3 +1,13 @@
+* [The Nginx container](#wiki-The Nginx container)
+* [The PHP container](#wiki-The PHP container)
+* [A data container](#wiki-a-data-container)
+* [Preparing the php container for linking to mysql](#wiki-preparing-the-php-container-for-linking-to-mysql)
+* [The MySQL and data containers](#wiki-the-mysql-and-data-containers)
+ * [The MySQL container](#wiki-the-mysql-container)
+ * The Data container](#wiki-the-data-container)
+
+---
+
 ## The Nginx container
 
 Create a super basic configuration file and save it in the project root directory
