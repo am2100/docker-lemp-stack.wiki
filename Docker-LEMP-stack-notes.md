@@ -315,8 +315,4 @@ Update `index.php` to read:
   </body>
 </html>
 ```
-Run:
-```
-docker-compose up
-```
-View the updated `index.php` file in your browser using the IP address given for the nginx container (See [The Nginx container](#wiki-the-nginx-container))
+Run `docker-compose up` again, and view the updated `index.php` file in your browser using the IP address given for the nginx container (See [The Nginx container](#wiki-the-nginx-container))
