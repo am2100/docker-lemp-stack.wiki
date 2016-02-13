@@ -1,5 +1,5 @@
-* [The Nginx container](#wiki-The Nginx container)
-* [The PHP container](#wiki-The PHP container)
+* [The Nginx container](#wiki-the-nginx-container)
+* [The PHP container](#wiki-the-php-container)
 * [A data container](#wiki-a-data-container)
 * [Preparing the php container for linking to mysql](#wiki-preparing-the-php-container-for-linking-to-mysql)
 * [The MySQL and data containers](#wiki-the-mysql-and-data-containers)
@@ -7,8 +7,6 @@
  * [The MySQL Data container](#wiki-the-mysql-data-container)
 
 ---
-
-[Back to top](#)
 
 ## The Nginx container
 
