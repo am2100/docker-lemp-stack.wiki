@@ -6,6 +6,7 @@
  * [The MySQL container](#wiki-the-mysql-container)
  * [The MySQL Data container](#wiki-the-mysql-data-container)
  * [Testing the database connection](#wiki-testing-the-connection-to-the-database)
+ * [Accessing the running MySQL container](#wiki-accessing-the-running-mysql-container)
 
 ---
 
@@ -319,3 +320,25 @@ Update `index.php` to read:
 Run `docker-compose up -d` again, and view the updated `index.php` file in your browser using the IP address given for the nginx container (See [The Nginx container](#wiki-the-nginx-container))
 
 [Back to top](#)
+
+### Accessing the running MySQL container
+
+Copy the container ID of the running MySQL container, and run:
+```
+docker exec -it <container-id> /bin/bash
+```
+
+Alternatively you can use the container name:
+```
+docker exec -it <container-name> /bin/bash
+```
+
+You are now running an interactive shell session inside the container. To enter the MySQL CLI run:
+```
+mysql -uroot -psecret
+```
+
+Inside the MySQL CLI run:
+```
+show databases;
+```
