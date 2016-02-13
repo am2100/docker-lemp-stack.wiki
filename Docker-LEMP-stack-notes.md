@@ -5,6 +5,7 @@
 * [The MySQL and data containers](#wiki-the-mysql-and-data-containers)
  * [The MySQL container](#wiki-the-mysql-container)
  * [The MySQL Data container](#wiki-the-mysql-data-container)
+ * [Testing the database connection](#wiki-testing-the-connection-to-the-database)
 
 ---
 
@@ -316,3 +317,5 @@ Update `index.php` to read:
 </html>
 ```
 Run `docker-compose up` again, and view the updated `index.php` file in your browser using the IP address given for the nginx container (See [The Nginx container](#wiki-the-nginx-container))
+
+[Back to top](#)
