@@ -4,9 +4,11 @@
 * [Preparing the php container for linking to mysql](#wiki-preparing-the-php-container-for-linking-to-mysql)
 * [The MySQL and data containers](#wiki-the-mysql-and-data-containers)
  * [The MySQL container](#wiki-the-mysql-container)
- * [The Data container](#wiki-the-data-container)
+ * [The MySQL Data container](#wiki-the-mysql-data-container)
 
 ---
+
+[Back to top](#)
 
 ## The Nginx container
 
@@ -31,6 +33,8 @@ docker inspect \
 ```
 
 Look up the IP Address in your browser and you should see a working Nginx service.
+
+[Back to top](#)
 
 ## The PHP container
 
@@ -146,6 +150,8 @@ Because we are making use of `volumes` in our `docker-compose.yml` configuration
 
 Now we have got two containers for Nginx and PHP, talking to each other and serving files we can update from our host machine and see the result instantly.
 
+[Back to top](#)
+
 ## A data container
 
 At this point, both of our containers have the same host directory mounted inside themselves. It is common docker practice however to refactor access to this data using an additional container called a `data container`.
@@ -194,6 +200,8 @@ docker ps -a
 ```
 to see all your containers including those that are in a stopped state.
 
+[Back to top](#)
+
 ## Preparing the php container for linking to mysql
 We'll store build instructions for our `php` container in a `php/` directory.
 
@@ -234,6 +242,8 @@ root-directory
   `- index.php
 ```
 
+[Back to top](#)
+
 ## The MySQL and data containers
 
 Update `docker-compose.yml` to include:
@@ -254,11 +264,14 @@ data:
         - /var/lib/mysql
     command: "true"
 ```
+[Back to top](#)
 
 ### The MySQL container
 Our `mysql` container is built from the [official MySQL image](https://hub.docker.com/_/mysql/).
 
 We can inject custom configuration information into our container using the `environment` key. All the available environment variables that can be supplied to the MySQL container are listed in the [MySQL image docs](https://hub.docker.com/_/mysql/). We are only setting the essential ones in this case.
+
+[Back to top](#)
 
 ### The MySQL Data container
 The only purpose of the `data` container is to hold the data contained in `/var/lib/mysql` on the container.
@@ -268,3 +281,5 @@ To save disk space we re-use the `mysql` image and the `command: "true"` key/val
 In this case however, we are not declaring a specific host directory to mount into the container at `/var/lib/mysql`.  We don't need to know where this directory is on the host machine so we just let Docker Compose take care of the details.
 
 *N.b.* if this volume already contains MySQL data, the `MYSQL_ROOT_PASSWORD` variable will be ignored and if the `MYSQL_DATABASE` already exists, it will remain untouched.
+
+[Back to top](#)
