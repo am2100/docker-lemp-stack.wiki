@@ -1,6 +1,6 @@
 * [The Nginx container](#wiki-the-nginx-container)
 * [The PHP container](#wiki-the-php-container)
-* [A data container](#wiki-a-data-container)
+* [The app container](#wiki-the-app-container)
 * [Preparing the php container for linking to mysql](#wiki-preparing-the-php-container-for-linking-to-mysql)
 * [The MySQL and data containers](#wiki-the-mysql-and-data-containers)
  * [The MySQL container](#wiki-the-mysql-container)
@@ -152,7 +152,7 @@ Now we have got two containers for Nginx and PHP, talking to each other and serv
 
 [Back to top](#)
 
-## A data container
+## The app container
 
 At this point, both of our containers have the same host directory mounted inside themselves. It is common docker practice however to refactor access to this data using an additional container called a `data container`.
 
