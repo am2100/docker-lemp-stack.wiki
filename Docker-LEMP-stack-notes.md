@@ -342,3 +342,5 @@ Inside the MySQL CLI run:
 ```
 show databases;
 ```
+
+[Back to top](#)
