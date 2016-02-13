@@ -250,7 +250,7 @@ Our `mysql` container is built from the [official MySQL image](https://hub.docke
 
 We can inject custom configuration information into our container using the `environment` key. All the available environment variables that can be supplied to the MySQL container are listed in the [MySQL image docs](https://hub.docker.com/_/mysql/). We are only setting the essential ones in this case.
 
-### The Data container
+### The MySQL Data container
 The only purpose of the `data` container is to hold the data contained in `/var/lib/mysql` on the container.
 
 To save disk space we re-use the `mysql` image and the `command: "true"` key/value pair will stop the container immediately after it has been created.
