@@ -4,7 +4,7 @@
 * [Preparing the php container for linking to mysql](#wiki-preparing-the-php-container-for-linking-to-mysql)
 * [The MySQL and data containers](#wiki-the-mysql-and-data-containers)
  * [The MySQL container](#wiki-the-mysql-container)
- * The Data container](#wiki-the-data-container)
+ * [The Data container](#wiki-the-data-container)
 
 ---
 
