@@ -200,7 +200,7 @@ RUN docker-php-ext-install pdo_mysql
 ```
 Instructions on how to install php extensions on the image are available from the [php image docs](https://hub.docker.com/_/php/). We are installing the `pdo_mysql` extension so that we can connect to the database.
 
-Update `docker-compose.yml` so that it will build the `php` image from the newly added `Dockerfile`. Additionally add a link from the `php` container to the `mysql` container that will be build next.
+Update `docker-compose.yml` so that it will build the `php` image from the newly added `Dockerfile`. Additionally add a link from the `php` container to the `mysql` container that will be built next.
 ```yaml
 php:
     build: ./php/
