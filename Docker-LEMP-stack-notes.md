@@ -7,6 +7,7 @@
  * [The MySQL Data container](#wiki-the-mysql-data-container)
  * [Testing the database connection](#wiki-testing-the-connection-to-the-database)
  * [Accessing the running MySQL container](#wiki-accessing-the-running-mysql-container)
+ * [Adding a new table](#wiki-adding-a-new-table)
 
 ---
 
@@ -344,3 +345,15 @@ show databases;
 ```
 
 [Back to top](#)
+
+### Adding a new table
+
+Create a new table in the `project` database:
+```
+mysql> use project
+mysql> CREATE TABLE users (id int);
+```
+
+Refresh `index.php` in the browser and you should now see the `users` table listed.
+
+You can leave the MySQL CLI with `\q`. Exit the container with `CTRL + d`.
