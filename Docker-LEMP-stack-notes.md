@@ -415,3 +415,6 @@ phpmyadmin:
     environment:
         PMA_HOST: mysql
 ```
+This container uses the official [phpMyAdmin](https://hub.docker.com/r/phpmyadmin/phpmyadmin/) image. The service is made available to the host on port `8080`. The phpMyAdmin container is linked to the MySQL container. Finally the address/host name of the MySQL server is set to the mysql container with the `PMA_HOST` environment variable.
+
+PhpMyAdmin is now accessible in the browser using the nginx IP address on port `:8080`.
