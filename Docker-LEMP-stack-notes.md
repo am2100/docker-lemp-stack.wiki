@@ -1,7 +1,7 @@
 * [The Nginx container](#wiki-the-nginx-container)
 * [The PHP container](#wiki-the-php-container)
-* [The app container](#wiki-the-app-container)
-* [Preparing the php container for linking to mysql](#wiki-preparing-the-php-container-for-linking-to-mysql)
+* [The App container](#wiki-the-app-container)
+* [Preparing the PHP container for linking to MySQL](#wiki-preparing-the-php-container-for-linking-to-mysql)
 * [The MySQL and MySQL data containers](#wiki-the-mysql-and-data-containers)
  * [The MySQL container](#wiki-the-mysql-container)
  * [The MySQL Data container](#wiki-the-mysql-data-container)
@@ -154,7 +154,7 @@ Now we have got two containers for Nginx and PHP, talking to each other and serv
 
 [Back to top](#)
 
-## The app container
+## The App container
 
 At this point, both of our containers have the same host directory mounted inside themselves. It is common docker practice however to refactor access to this data using an additional container called a `data container`.
 
@@ -204,7 +204,7 @@ to see all your containers including those that are in a stopped state.
 
 [Back to top](#)
 
-## Preparing the php container for linking to mysql
+## Preparing the PHP container for linking to MySQL
 We'll store build instructions for our `php` container in a `php/` directory.
 
 ```bash
@@ -379,6 +379,8 @@ docker inspect --format "{{ range .Mounts }}{{ .Source }}{{end}}" <container-id>
 > /var/lib/docker/volumes/4317c3da51cabf262cb7b641df606169d361611022a794369a93e7345555616b/_data
 ```
 
+[Back to top](#)
+
 #### Removing dangling volumes
 
 Removing a container without explicitly removing it's volume results in a dangling volume - an orphaned volume that sticks around taking up disk space.
@@ -395,3 +397,5 @@ docker volume rm $(docker volume ls -qf dangling=true)
 ```
 
 The `-q` option returns only volume names, and the `-f` option filters the results for `dangling=true`.
+
+[Back to top](#)
