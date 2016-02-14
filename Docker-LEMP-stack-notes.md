@@ -2,12 +2,13 @@
 * [The PHP container](#wiki-the-php-container)
 * [The app container](#wiki-the-app-container)
 * [Preparing the php container for linking to mysql](#wiki-preparing-the-php-container-for-linking-to-mysql)
-* [The MySQL and data containers](#wiki-the-mysql-and-data-containers)
+* [The MySQL and MySQL data containers](#wiki-the-mysql-and-data-containers)
  * [The MySQL container](#wiki-the-mysql-container)
  * [The MySQL Data container](#wiki-the-mysql-data-container)
  * [Testing the database connection](#wiki-testing-the-connection-to-the-database)
  * [Accessing the running MySQL container](#wiki-accessing-the-running-mysql-container)
  * [Adding a new table](#wiki-adding-a-new-table)
+ * [Managing the MySQL Data container](#wiki-managing-the-mysql-data-container)
 
 ---
 
@@ -357,3 +358,40 @@ mysql> CREATE TABLE users (id int);
 Refresh `index.php` in the browser and you should now see the `users` table listed.
 
 You can leave the MySQL CLI with `\q`. Exit the container with `CTRL + d`.
+
+[Back to top](#)
+
+### Managing the MySQL Data container
+
+When we set up our data volume and omitted to specify a host directory for our volume, we let Docker Compose mount a directory of its choice from the host machine into `/var/lib/mysql`.
+
+```yaml
+data:
+    image: mysql:latest
+    volumes:
+        - /var/lib/mysql
+    command: "true"
+```
+
+To find out where the data volume is mounted on the host machine, run:
+```bash
+docker inspect --format "{{ range .Mounts }}{{ .Source }}{{end}}" <container-id>
+> /var/lib/docker/volumes/4317c3da51cabf262cb7b641df606169d361611022a794369a93e7345555616b/_data
+```
+
+#### Removing dangling volumes
+
+Removing a container without explicitly removing it's volume results in a dangling volume - an orphaned volume that sticks around taking up disk space.
+
+To avoid dangling volumes, use the `-v` option when you remove your container:
+
+```
+docker rm -v <container-id>
+```
+
+If you have removed a container without using the `-v` option, you can get rid of any dangling volumes with:
+```
+docker volume rm $(docker volume ls -qf dangling=true)
+```
+
+The `-q` option returns only volume names, and the `-f` option filters the results for `dangling=true`.
