@@ -10,6 +10,7 @@
  * [Adding a new table](#wiki-adding-a-new-table)
  * [Managing the MySQL Data container](#wiki-managing-the-mysql-data-container)
    * [Removing dangling volumes](#wiki-removing-dangling-volumes)
+* [The phpMyAdmin container](#wiki-the-phpmyadmin-container)
 
 ---
 
@@ -400,3 +401,17 @@ docker volume rm $(docker volume ls -qf dangling=true)
 The `-q` option returns only volume names, and the `-f` option filters the results to return only volumes where `dangling=true`.
 
 [Back to top](#)
+
+## The phpMyAdmin container
+
+Add the following lines to the `docker-compose.yml` file:
+```yaml
+phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+        - 8080:8080
+    links:
+        - mysql
+    environment:
+        PMA_HOST: mysql
+```
