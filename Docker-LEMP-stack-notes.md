@@ -9,7 +9,7 @@
  * [Accessing the running MySQL container](#wiki-accessing-the-running-mysql-container)
  * [Adding a new table](#wiki-adding-a-new-table)
  * [Managing the MySQL Data container](#wiki-managing-the-mysql-data-container)
-  * [Removing dangling volumes](#wiki-removing-dangling-volumes)
+   * [Removing dangling volumes](#wiki-removing-dangling-volumes)
 
 ---
 
