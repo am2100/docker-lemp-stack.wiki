@@ -407,7 +407,7 @@ The `-q` option returns only volume names, and the `-f` option filters the resul
 Add the following lines to the `docker-compose.yml` file:
 ```yaml
 phpmyadmin:
-    image: phpmyadmin/phpmyadmin
+    image: phpmyadmin/phpmyadmin:4.5.3.1-1
     ports:
         - 8080:8080
     links:
@@ -415,6 +415,6 @@ phpmyadmin:
     environment:
         PMA_HOST: mysql
 ```
-This container uses the official [phpMyAdmin](https://hub.docker.com/r/phpmyadmin/phpmyadmin/) image. The service is made available to the host on port `8080`. The phpMyAdmin container is linked to the MySQL container. Finally the address/host name of the MySQL server is set to the mysql container with the `PMA_HOST` environment variable.
+This container uses the official [phpMyAdmin](https://hub.docker.com/r/phpmyadmin/phpmyadmin/) image, 4.5.3.1-1 tag. The service is made available to the host on port `8080`. The phpMyAdmin container is linked to the MySQL container. Finally the address/host name of the MySQL server is set to the mysql container with the `PMA_HOST` environment variable.
 
-PhpMyAdmin is now accessible in the browser using the nginx IP address on port `:8080`.
+PhpMyAdmin is now accessible in the browser using the phpmyadmin container IP address on port `:8080`.
