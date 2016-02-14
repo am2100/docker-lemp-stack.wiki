@@ -396,6 +396,6 @@ If you have removed a container without using the `-v` option, you can get rid o
 docker volume rm $(docker volume ls -qf dangling=true)
 ```
 
-The `-q` option returns only volume names, and the `-f` option filters the results for `dangling=true`.
+The `-q` option returns only volume names, and the `-f` option filters the results to return only volumes where `dangling=true`.
 
 [Back to top](#)
