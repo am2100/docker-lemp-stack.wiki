@@ -11,6 +11,7 @@
  * [Managing the MySQL Data container](#wiki-managing-the-mysql-data-container)
    * [Removing dangling volumes](#wiki-removing-dangling-volumes)
 * [The phpMyAdmin container](#wiki-the-phpmyadmin-container)
+* [Useful docker-compose commands](#wiki-useful-docker-compose-commands)
 
 ---
 
@@ -418,3 +419,32 @@ phpmyadmin:
 This container uses the official [phpMyAdmin](https://hub.docker.com/r/phpmyadmin/phpmyadmin/) image, 4.5.3.1-1 tag. The service is made available to the host on port `8080`. The phpMyAdmin container is linked to the MySQL container. Finally the address/host name of the MySQL server is set to the mysql container with the `PMA_HOST` environment variable.
 
 PhpMyAdmin is now accessible in the browser using the phpmyadmin container IP address on port `:8080`.
+
+[Back to top](#)
+
+## Useful docker-compose commands
+
+Show all containers listed in the `docker-compose.yml` file whether running or not:
+```
+docker-compose ps
+```
+
+Stop all containers listed in the `docker-compose.yml` file:
+```
+docker-compose stop
+```
+
+Remove all stopped containers listed in the `docker-compose.yml` file:
+```
+docker-compose rm
+```
+
+To remove any dangling volumes at the same time, use the `-v` option:
+```
+docker-compose rm -v
+```
+
+Display log messages for all containers listed in the `docker-compose.yml` file:
+```
+docker-compose logs
+```
